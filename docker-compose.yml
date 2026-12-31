@@ -1,0 +1,50 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: enterprise-ai-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  ml-fastapi:
+    image: python:3.11-slim
+    container_name: enterprise-ai-ml
+    working_dir: /app
+    volumes:
+      - ./ml-fastapi:/app
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+
+  backend-springboot:
+    image: eclipse-temurin:17-jdk
+    container_name: enterprise-ai-backend
+    working_dir: /app
+    volumes:
+      - ./backend-springboot/enterprise-ai-backend:/app
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/enterprise_ai_db
+      ML_SERVICE_URL: http://ml-fastapi:8000
+      JWT_SECRET: ${JWT_SECRET:-my-super-secure-secret-key-which-is-at-least-256-bits-long}
+    command: ./mvnw spring-boot:run
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
+      - ml-fastapi
+
+  frontend-react:
+    image: node:22-alpine
+    container_name: enterprise-ai-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend-react/enterprise-ai-frontend:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend-springboot
+
+volumes:
+  mongo_data:

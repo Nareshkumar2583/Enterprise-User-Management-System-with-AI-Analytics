@@ -1,22 +1,7 @@
 # 🚀 Enterprise User Management System with AI Analytics
 
 ## 📌 Project Overview
-The Enterprise User Management System with AI Analytics is a full-stack web application designed to manage users, tasks, and support tickets within an organization. It integrates Artificial Intelligence to provide smart insights such as risk detection, anomaly detection, burnout analysis, and predictive project insights.
-
-This system helps organizations improve productivity, automate workflows, and enhance decision-making.
-
----
-
-## 🎯 Problem Statement
-In many organizations, managing users, assigning tasks, and handling support requests is difficult and time-consuming. Traditional systems lack intelligent insights, which leads to delays, poor workload distribution, and reduced efficiency.
-
----
-
-## 🚀 Solution
-This system provides a centralized platform where:
-- Admins manage users and tasks  
-- Users track work and raise issues  
-- AI automates decisions and provides insights  
+The Enterprise User Management System with AI Analytics is a full-stack web application designed to manage users, tasks, sprints, and support tickets within an organization. It integrates Artificial Intelligence to provide smart insights such as risk detection, anomaly detection, burnout analysis, and predictive project insights.
 
 ---
 
@@ -24,107 +9,87 @@ This system provides a centralized platform where:
 
 ### 👤 User Features
 - Secure login and authentication (JWT)
-- Personal dashboard with task overview
-- Kanban board (To Do → In Progress → Done)
-- Time tracking (stopwatch)
+- Personal dashboard with task overview, Kanban board, and sprint tracking
+- Time tracking, daily planner, and calendar
 - Raise and track support tickets
-- Notifications and progress updates
-- Performance insights
+- AI assistant and growth insights
 
----
+### 🧑‍💼 Admin & User Management Dashboard
+- **Server-Side Paginated & Filtered User Directory** (filter by role, status, AI risk level, and behavioral segment)
+- **Inline Quick Actions** (Promote, Demote, Suspend/Restore, Delete, and Slide-Over AI Inspector Drawer)
+- **Bulk User Operations** (multi-select Promote, Demote, Block, Unblock, Delete)
+- **Create User Modal** with Jakarta Bean Validation & RFC 7807 `ProblemDetail` error reporting
+- **Live System Health Strip** powered by Spring Boot Actuator (`Backend`, `MongoDB`, `ML Service`)
+- **Asynchronous Audit Trail** via Spring `ApplicationEventPublisher` + `@Async`
+- **Interactive OpenAPI / Swagger UI** at `http://localhost:8080/swagger-ui.html`
+- CSV export & AI Task Allocation
 
-### 🧑‍💼 Admin Features
-- User management (Add, Update, Delete)
-- Role-based access control
-- Task assignment and monitoring
-- Smart ticket management system
-- Organization analytics dashboard
-- Audit logs tracking
-- Alerts for suspicious activity
-
----
-
-### 🤖 AI Features
+### 🤖 AI / ML Features
 - AI-based ticket classification and routing
-- Risk prediction based on user behavior
+- Risk prediction, churn probability, and behavioral segmentation
 - Anomaly detection for security
 - Burnout detection using workload analysis
-- Predictive project insights (delay prediction)
 - AI assistant for quick system queries
 
 ---
 
 ## 🧱 Tech Stack
 
-### Frontend
-- React.js
-- HTML, CSS, JavaScript
-
-### Backend
-- Node.js / Spring Boot
-- REST APIs
-
-### AI/ML
-- FastAPI
-- scikit-learn
-- River (online learning)
-
-### Database
-- MongoDB
-
-### Authentication
-- JWT (JSON Web Token)
+- **Frontend**: React 19, Vite, Recharts, Axios, jsPDF, XLSX (`frontend-react/enterprise-ai-frontend/`)
+- **Backend**: Java 17, Spring Boot 3.3.2, Spring Security (JWT + `@EnableMethodSecurity`), Spring Data MongoDB, Spring Boot Actuator, Springdoc OpenAPI (`backend-springboot/enterprise-ai-backend/`)
+- **AI/ML**: FastAPI, scikit-learn, River (`ml-fastapi/`)
+- **Database**: MongoDB
 
 ---
 
+## ▶️ How to Run the Project
 
-## 📂 Project Structure
-```
-frontend/
-backend/
-ml-service/
-```
+### Option 1: Docker Compose (Recommended for Contributors)
+1. Copy the environment template:
+   ```bash
+   cp .env.example .env
+   ```
+2. Start all services:
+   ```bash
+   docker compose up
+   ```
 
----
+### Option 2: Run Services Manually
 
-# ▶️ How to Run the Project
-
-## 🔹 1. Clone Repository
+#### 1. Backend (Spring Boot)
 ```bash
-git clone https://github.com/Nareshkumar2583/Enterprise-User-Management-System-with-AI-Analytics.git
-cd Enterprise-User-Management-System-with-AI-Analytics
+cd backend-springboot/enterprise-ai-backend
+./mvnw spring-boot:run
 ```
-⚙️ 2. Run Backend
-```
-cd backend
-npm install
-npm start
-```
-👉 Backend runs at: http://localhost:5000
+- API: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Actuator Health: `http://localhost:8080/actuator/health`
 
-🤖 3. Run ML Service
-```
-cd ml-service
+#### 2. ML Service (FastAPI)
+```bash
+cd ml-fastapi
 pip install -r requirements.txt
-uvicorn main:app --reload
+uvicorn main:app --reload --port 8000
 ```
+- ML Service: `http://localhost:8000`
 
-👉 ML service runs at: http://localhost:8000
-
-🎨 4. Run Frontend
-```
-cd frontend
+#### 3. Frontend (React + Vite)
+```bash
+cd frontend-react/enterprise-ai-frontend
 npm install
-npm start
+npm run dev
 ```
+- Frontend: `http://localhost:5173`
 
-👉 Frontend runs at: http://localhost:3000
+---
+
+## 🤝 Contributing
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for local setup, testing commands, and PR guidelines.
 
 ---
 
 ![Admin Dashboard](./Image/AdminDashboard.png)
 ![User Dashboard](./Image/UserDashboard.png)
 
-🧑‍💻**Author**
-Naresh Kumar S
-Full Stack Developer | Java | React | AI-Driven Applications
+🧑‍💻 **Author**  
+Naresh Kumar S — Full Stack Developer | Java | React | AI-Driven Applications

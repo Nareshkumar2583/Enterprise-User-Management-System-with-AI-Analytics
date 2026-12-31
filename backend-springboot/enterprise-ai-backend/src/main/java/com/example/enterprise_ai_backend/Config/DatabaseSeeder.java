@@ -4,11 +4,13 @@ import com.example.enterprise_ai_backend.Service.UserService;
 import com.example.enterprise_ai_backend.model.User;
 import com.example.enterprise_ai_backend.repository.Userrepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(name = "app.seed.enabled", havingValue = "true", matchIfMissing = true)
 public class DatabaseSeeder implements CommandLineRunner {
 
     private final UserService userService;
