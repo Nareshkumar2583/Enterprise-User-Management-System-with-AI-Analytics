@@ -22,6 +22,7 @@ public class UserResponse {
     private int engagementScore;
     private String burnoutRisk;
     private String roleRecommendation;
+    private boolean blocked;
 
     public UserResponse(String id, String name, String email, String role, 
                         String department, String phone, String bio, String profilePictureUrl, java.util.List<String> skills,
@@ -66,4 +67,6 @@ public class UserResponse {
     public int getEngagementScore() { return engagementScore; }
     public String getBurnoutRisk() { return burnoutRisk; }
     public String getRoleRecommendation() { return roleRecommendation; }
+    public boolean isBlocked() { return blocked; }
+    public void setBlocked(boolean blocked) { this.blocked = blocked; }
 }
